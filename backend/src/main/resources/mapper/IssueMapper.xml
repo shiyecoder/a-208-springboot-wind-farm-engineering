@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.windpower.mapper.IssueMapper">
+
+    <!-- 分页查询问题列表 -->
+    <select id="selectIssuePage" resultType="com.windpower.entity.Issue">
+        SELECT i.*, u1.real_name as reporter_name, u2.real_name as handler_name,
+               p.project_name, s.stage_name
+        FROM biz_issue i
+        LEFT JOIN sys_user u1 ON i.reporter_id = u1.id
+        LEFT JOIN sys_user u2 ON i.handler_id = u2.id
+        LEFT JOIN biz_project p ON i.project_id = p.id
+        LEFT JOIN biz_stage s ON i.stage_id = s.id
+        WHERE i.is_deleted = 0
+        <if test="projectId != null">
+            AND i.project_id = #{projectId}
+        </if>
+        <if test="issueType != null">
+            AND i.issue_type = #{issueType}
+        </if>
+        <if test="severity != null">
+            AND i.severity = #{severity}
+        </if>
+        <if test="status != null">
+            AND i.status = #{status}
+        </if>
+        ORDER BY i.create_time DESC
+    </select>
+
+    <!-- 分页查询指定用户上报的问题列表 -->
+    <select id="selectMyIssuePage" resultType="com.windpower.entity.Issue">
+        SELECT i.*, u1.real_name as reporter_name, u2.real_name as handler_name,
+               p.project_name, s.stage_name
+        FROM biz_issue i
+        LEFT JOIN sys_user u1 ON i.reporter_id = u1.id
+        LEFT JOIN sys_user u2 ON i.handler_id = u2.id
+        LEFT JOIN biz_project p ON i.project_id = p.id
+        LEFT JOIN biz_stage s ON i.stage_id = s.id
+        WHERE i.is_deleted = 0
+          AND i.reporter_id = #{reporterId}
+        <if test="projectId != null">
+            AND i.project_id = #{projectId}
+        </if>
+        <if test="issueType != null">
+            AND i.issue_type = #{issueType}
+        </if>
+        <if test="severity != null">
+            AND i.severity = #{severity}
+        </if>
+        <if test="status != null">
+            AND i.status = #{status}
+        </if>
+        ORDER BY i.create_time DESC
+    </select>
+</mapper>

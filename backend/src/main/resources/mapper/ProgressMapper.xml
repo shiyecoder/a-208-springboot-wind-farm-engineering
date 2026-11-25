@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.windpower.mapper.ProgressMapper">
+
+    <!-- 分页查询进度填报列表 -->
+    <select id="selectProgressPage" resultType="com.windpower.entity.Progress">
+        SELECT pg.*, u1.real_name as reporter_name, u2.real_name as approver_name,
+               t.task_name, p.project_name, s.stage_name
+        FROM biz_progress pg
+        LEFT JOIN sys_user u1 ON pg.reporter_id = u1.id
+        LEFT JOIN sys_user u2 ON pg.approve_by = u2.id
+        LEFT JOIN biz_task t ON pg.task_id = t.id
+        LEFT JOIN biz_project p ON pg.project_id = p.id
+        LEFT JOIN biz_stage s ON pg.stage_id = s.id
+        WHERE pg.is_deleted = 0
+        <if test="projectId != null">
+            AND pg.project_id = #{projectId}
+        </if>
+        <if test="status != null">
+            AND pg.status = #{status}
+        </if>
+        <if test="reporterId != null">
+            AND pg.reporter_id = #{reporterId}
+        </if>
+        ORDER BY pg.create_time DESC
+    </select>
+</mapper>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.windpower.mapper.ProjectMapper">
+
+    <!-- 分页查询项目列表 -->
+    <select id="selectProjectPage" resultType="com.windpower.entity.Project">
+        SELECT p.*, u.real_name as manager_name
+        FROM biz_project p
+        LEFT JOIN sys_user u ON p.manager_id = u.id
+        WHERE p.is_deleted = 0
+        <if test="projectName != null and projectName != ''">
+            AND p.project_name LIKE CONCAT('%', #{projectName}, '%')
+        </if>
+        <if test="status != null">
+            AND p.status = #{status}
+        </if>
+        <if test="managerId != null">
+            AND p.manager_id = #{managerId}
+        </if>
+        ORDER BY p.create_time DESC
+    </select>
+
+    <!-- 查询项目详情 -->
+    <select id="selectProjectDetail" resultType="com.windpower.entity.Project">
+        SELECT p.*, u.real_name as manager_name
+        FROM biz_project p
+        LEFT JOIN sys_user u ON p.manager_id = u.id
+        WHERE p.id = #{id} AND p.is_deleted = 0
+    </select>
+</mapper>

@@ -1,0 +1,99 @@
+/* ===== 风电场建设工程进度管理平台 - 全局样式 ===== */
+
+/* Element Plus 主题色覆盖（专业蓝色系，不使用紫色和橙色） */
+:root {
+  --el-color-primary: #1890ff;
+  --el-color-primary-light-3: #4daaf7;
+  --el-color-primary-light-5: #7ec2f9;
+  --el-color-primary-light-7: #b3dbfc;
+  --el-color-primary-light-8: #cce8fd;
+  --el-color-primary-light-9: #e6f4ff;
+  --el-color-primary-dark-2: #1276cc;
+  --el-color-success: #52c41a;
+  --el-color-warning: #d4a017;
+  --el-color-danger: #f5222d;
+  --el-color-info: #909399;
+}
+
+/* 全局样式重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f0f2f5;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 表格表头不固定宽度 */
+.el-table .el-table__header th {
+  white-space: nowrap;
+}
+.el-table .el-table__cell {
+  white-space: nowrap;
+}
+
+/* 搜索栏下拉框统一宽度 */
+.search-bar .el-select {
+  width: 180px;
+}
+
+/* 页面容器通用样式 */
+.page-container {
+  padding: 20px;
+  background: #fff;
+  border-radius: 4px;
+  min-height: calc(100vh - 130px);
+}
+
+/* 搜索区域 */
+.search-bar {
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 表格工具栏 */
+.table-toolbar {
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 分页区域 */
+.pagination-wrapper {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* 链接样式 */
+a {
+  color: #1890ff;
+  text-decoration: none;
+}
+a:hover {
+  color: #40a9ff;
+}
